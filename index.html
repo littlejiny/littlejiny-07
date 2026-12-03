@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감사 중복 지적 사례로 알아보는 지방계약법 기초</title>
+<style>
+  :root {
+    --cream: #FFEFC8;
+    --yellow: #FDB827;
+    --yellow-soft: #FFF6DD;
+    --ink: #2F2F2F;
+    --muted: #666;
+    --ok: #1E7B4F;
+    --ok-bg: #E6F4EC;
+    --no: #B3261E;
+    --no-bg: #FCE8E6;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Pretendard", "학교안심 산뜻돋움", "Hakgyoansim Santteutdotumthic", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+  }
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 20px 0; max-width: 960px; width: 100%; margin: 0 auto;
+    font-size: 14px; color: var(--muted);
+  }
+  .progress { flex: 1; height: 8px; background: #fff; border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; }
+  .progress span { display: block; height: 100%; background: var(--yellow); width: 0; transition: width .25s; }
+  main { flex: 1; display: flex; padding: 14px 16px; }
+  .card {
+    max-width: 960px; width: 100%; margin: 0 auto;
+    background: #fff; border: 3px solid var(--ink); border-radius: 22px;
+    padding: 28px 32px 32px;
+    box-shadow: 0 4px 0 rgba(0,0,0,.08);
+  }
+  section.slide { display: none; }
+  section.slide.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  h1, h2 {
+    font-family: "THERodongSinmun", "THERodongSinmun Bold", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-weight: 700; text-align: center; margin: 4px 0 22px; line-height: 1.3;
+  }
+  h1 { font-size: clamp(36px, 8vw, 72px); margin: 8px 0 4px; }
+  h2 { font-size: clamp(26px, 5vw, 42px); }
+  .kicker { text-align: center; color: var(--muted); font-size: clamp(16px, 3vw, 22px); margin-top: 24px; }
+  .hero { text-align: center; padding: 30px 0; }
+  .hero .bulb { font-size: 64px; }
+
+  .box { border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; background: #fff; }
+  .box .head { background: var(--yellow); border-bottom: 2px solid var(--ink); padding: 8px 14px; text-align: center; font-weight: 700; }
+  .box .body { padding: 14px 18px; }
+  .box .body.big { font-size: 22px; font-weight: 700; text-align: center; padding: 22px 12px; }
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .stripe {
+    margin-top: 18px; border: 2px solid var(--ink); border-radius: var(--radius);
+    padding: 12px 18px; text-align: center; font-weight: 700; background: var(--yellow-soft);
+  }
+  ul.plain, ol.plain { margin: 0; padding-left: 1.3em; }
+  ul.plain li, ol.plain li { margin: 4px 0; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+  .steps { display: grid; gap: 12px; }
+  .step { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: stretch; }
+  .step .tag { background: var(--yellow); border: 2px solid var(--ink); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .step .txt { border: 2px solid var(--ink); border-radius: 10px; padding: 10px 14px; }
+
+  table.compare { width: 100%; border-collapse: separate; border-spacing: 8px; }
+  table.compare th { background: var(--yellow); border: 2px solid var(--ink); border-radius: 10px; padding: 8px; }
+  table.compare td { border: 2px solid var(--ink); border-radius: 10px; padding: 10px; text-align: center; vertical-align: middle; }
+  table.compare th[scope="row"] { background: var(--yellow-soft); }
+
+  .pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .pill { display: flex; align-items: center; gap: 12px; border: 2px solid var(--ink); border-radius: 99px; padding: 6px 16px 6px 6px; }
+  .num { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+
+  /* 참여 요소 */
+  .badge { display: inline-block; background: var(--ink); color: #fff; border-radius: 99px; padding: 2px 12px; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .center { text-align: center; }
+  .q { border: 2px solid var(--ink); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; }
+  .q .qt { font-weight: 700; display: flex; gap: 10px; align-items: flex-start; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  button { font: inherit; cursor: pointer; }
+  .choice {
+    border: 2px solid var(--ink); background: #fff; border-radius: 12px; padding: 8px 16px; min-height: 44px; text-align: left;
+  }
+  .choice:hover { background: var(--yellow-soft); }
+  .choice[aria-pressed="true"] { background: var(--yellow); }
+  .choice.correct { background: var(--ok-bg); border-color: var(--ok); }
+  .choice.wrong { background: var(--no-bg); border-color: var(--no); }
+  .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 10px; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); border-left: 0; color: #124d31; }
+  .feedback.no { background: var(--no-bg); color: #7a1a14; }
+  .choices.vertical { flex-direction: column; }
+  .choices.vertical .choice { width: 100%; }
+
+  details.reveal { border: 2px solid var(--ink); border-radius: var(--radius); margin-bottom: 12px; background: #fff; }
+  details.reveal summary { list-style: none; cursor: pointer; padding: 12px 16px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; }
+  details.reveal summary::-webkit-details-marker { display: none; }
+  details.reveal summary::after { content: "눌러서 펼치기 ▾"; font-weight: 400; font-size: 14px; color: var(--muted); white-space: nowrap; }
+  details.reveal[open] summary::after { content: "접기 ▴"; }
+  details.reveal[open] summary { border-bottom: 2px dashed #ccc; }
+  details.reveal .in { padding: 12px 16px; background: var(--yellow-soft); border-radius: 0 0 var(--radius) var(--radius); }
+
+  .checklist label { display: flex; gap: 12px; align-items: center; border: 2px solid var(--ink); border-radius: 12px; padding: 10px 14px; margin-bottom: 10px; cursor: pointer; min-height: 48px; }
+  .checklist input { width: 22px; height: 22px; accent-color: var(--yellow); flex: none; }
+  .checklist label.on { background: var(--yellow-soft); }
+  .result { font-weight: 700; padding: 12px 16px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; }
+
+  textarea {
+    width: 100%; font: inherit; border: 2px solid var(--ink); border-radius: 12px; padding: 12px; min-height: 80px; resize: vertical;
+  }
+  .btn {
+    border: 2px solid var(--ink); background: var(--yellow); border-radius: 12px; padding: 10px 20px; font-weight: 700; min-height: 46px;
+  }
+  .btn.ghost { background: #fff; }
+  .pledge-out { margin-top: 14px; padding: 18px; border: 2px dashed var(--ink); border-radius: 14px; background: var(--yellow-soft); font-size: 20px; font-weight: 700; text-align: center; display: none; }
+  .pledge-out.show { display: block; }
+
+  nav.bottom {
+    position: sticky; bottom: 0; background: var(--cream);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    max-width: 960px; width: 100%; margin: 0 auto;
+  }
+  nav.bottom .btn { min-width: 110px; }
+  nav.bottom .btn:disabled { opacity: .4; cursor: default; }
+  #pageNo { font-weight: 700; }
+  .sr { position: absolute; left: -9999px; }
+  :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .card { padding: 20px 16px 24px; border-radius: 16px; }
+    .g2, .g3, .pills { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; }
+    .step .tag { padding: 6px; }
+    table.compare, table.compare tbody, table.compare tr, table.compare th, table.compare td { display: block; width: 100%; }
+    table.compare thead { display: none; }
+    table.compare tr { margin-bottom: 12px; }
+    table.compare td { text-align: left; margin-top: 6px; }
+    table.compare td::before { content: attr(data-label) " · "; font-weight: 700; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  <div id="pageNo" aria-live="polite">1 / 16</div>
+</header>
+
+<main>
+<div class="card">
+
+<!-- 1. 표지 -->
+<section class="slide" aria-label="1. 표지">
+  <div class="hero">
+    <div class="bulb" aria-hidden="true">💡</div>
+    <p class="kicker">감사 중복 지적 사례로 보는</p>
+    <h1>지방계약법의<br>기초</h1>
+    <p class="note center">발령 1년 이내 신규 주무관 대상 · 아래 [다음] 버튼이나 키보드 → 키로 넘기세요.</p>
+  </div>
+</section>
+
+<!-- 2. 왜 같은 지적이 반복되나 -->
+<section class="slide" aria-label="2. 왜 같은 지적이 반복되나">
+  <h2>왜 같은 지적이 반복되나</h2>
+  <div class="grid g3">
+    <div class="box"><div class="head">경북 사례집(2025)</div><div class="body big">43개 항목</div></div>
+    <div class="box"><div class="head">자주 나오는 오류</div><div class="body big">계약방법 부적정</div></div>
+    <div class="box"><div class="head">원인</div><div class="body big">"이 정도는…"</div></div>
+  </div>
+  <div class="stripe">수의계약 한도 회피 = 해마다 반복되는 단골 지적</div>
+  <p class="note">경북교육청 '반복 지적사항 감사사례집'(2025): 최근 2년 6개월 종합감사, 13개 영역 43개 세부항목 · 출처: 천지일보 2025.8.14.</p>
+</section>
+
+<!-- 3. 학습목표 -->
+<section class="slide" aria-label="3. 오늘의 학습목표">
+  <h2>오늘의 학습목표</h2>
+  <div class="grid g2">
+    <div class="box"><div class="head">학습목표 1</div><div class="body">수의계약이 허용되는 경우와 금지되는 분할계약을 구분할 수 있다.</div></div>
+    <div class="box"><div class="head">학습목표 2</div><div class="body">실제 감사 지적 사례를 보고 내 업무의 분할 위험을 점검할 수 있다.</div></div>
+  </div>
+  <div class="stripe">강의 후: 발주 전 체크리스트 한 장 챙기기</div>
+</section>
+
+<!-- 4. [참여] O/X 퀴즈 -->
+<section class="slide" aria-label="4. 참여 O/X 퀴즈">
+  <div class="center"><span class="badge">참여</span></div>
+  <h2>[참여] O/X 퀴즈</h2>
+  <p class="center"><strong>맞으면 O, 틀리면 X · 손을 들어 답해 주세요</strong></p>
+  <p class="note center" style="margin-top:-6px">혼자 볼 때는 O 또는 X를 눌러 보세요.</p>
+
+  <div class="q" data-answer="X">
+    <div class="qt"><span class="num">1</span><span>둘로 나눠 맡기면 각각 수의계약 가능</span></div>
+    <div class="choices"><button class="choice" type="button" data-v="O">O</button><button class="choice" type="button" data-v="X">X</button></div>
+    <div class="feedback" role="status" data-ok="정답은 X입니다. 사례 2(제주 A초)에서 확인합니다." data-no="정답은 X입니다. 사례 2(제주 A초)에서 확인합니다."></div>
+  </div>
+  <div class="q" data-answer="O">
+    <div class="qt"><span class="num">2</span><span>1인 견적 한도는 추정가격으로 판단</span></div>
+    <div class="choices"><button class="choice" type="button" data-v="O">O</button><button class="choice" type="button" data-v="X">X</button></div>
+    <div class="feedback" role="status" data-ok="정답은 O입니다. 한도는 부가세 뺀 추정가격으로 판단합니다. '수의계약 금액 기준'에서 확인합니다." data-no="정답은 O입니다. 한도는 부가세 뺀 추정가격으로 판단합니다. '수의계약 금액 기준'에서 확인합니다."></div>
+  </div>
+  <div class="q" data-answer="X">
+    <div class="qt"><span class="num">3</span><span>이윤을 빼도 한도 계산엔 무관</span></div>
+    <div class="choices"><button class="choice" type="button" data-v="O">O</button><button class="choice" type="button" data-v="X">X</button></div>
+    <div class="feedback" role="status" data-ok="정답은 X입니다. 예정가격엔 이윤까지 포함됩니다. 사례 1(경북)에서 확인합니다." data-no="정답은 X입니다. 예정가격엔 이윤까지 포함됩니다. 사례 1(경북)에서 확인합니다."></div>
+  </div>
+</section>
+
+<!-- 5. 계약의 원칙 -->
+<section class="slide" aria-label="5. 계약의 원칙">
+  <h2>계약의 원칙</h2>
+  <div class="box">
+    <div class="head">경쟁이 원칙, 수의계약은 예외</div>
+    <div class="body">
+      <ul class="plain">
+        <li>학교 예산은 공금 → 경쟁이 원칙</li>
+        <li>경쟁계약 원칙 근거 조항: 확인 필요</li>
+        <li>수의계약은 법령이 정한 사유에만 허용</li>
+        <li>수의계약 사유는 서류로 설명 가능해야</li>
+      </ul>
+    </div>
+  </div>
+  <details class="reveal" style="margin-top:16px">
+    <summary>생각해 보기: 수의계약을 할 때 꼭 준비할 것은?</summary>
+    <div class="in">'왜 경쟁을 안 해도 되는지'를 서류로 설명할 수 있어야 합니다.</div>
+  </details>
+</section>
+
+<!-- 6. 수의계약 금액 기준 -->
+<section class="slide" aria-label="6. 수의계약 금액 기준">
+  <h2>수의계약 금액 기준</h2>
+  <div class="grid g2">
+    <div class="box"><div class="head">1인 견적</div><div class="body">
+      <ol class="plain">
+        <li>추정가격 2,000만 원 이하</li>
+        <li>부가세 포함 2,200만 원</li>
+        <li>한도 판단 기준: 추정가격</li>
+        <li>근거 조항: 확인 필요</li>
+      </ol></div></div>
+    <div class="box"><div class="head">2인 이상 견적</div><div class="body">
+      <ol class="plain">
+        <li>전문공사 2천만~1억 원 이하</li>
+        <li>나라장터 2인 이상 견적</li>
+        <li>예정가격 87.745% 이상 최저가</li>
+        <li>물품·용역 기준: 확인 필요</li>
+      </ol></div></div>
+  </div>
+  <p class="note">출처: 뉴시스 2024.6.22.(기사 설명), 경인매일 2026.11.6.</p>
+</section>
+
+<!-- 7. 분할계약이란 -->
+<section class="slide" aria-label="7. 분할계약이란">
+  <h2>분할계약이란</h2>
+  <div class="grid g3">
+    <div class="box"><div class="head">한 건의 일</div><div class="body big">3,000만 원</div></div>
+    <div class="box"><div class="head">둘로 나눠 발주</div><div class="body big">1,500만 원×2</div></div>
+    <div class="box"><div class="head">결과</div><div class="body big">분할계약</div></div>
+  </div>
+  <div class="stripe">한도 아래로 맞추려고 나누면 분할계약 (금지 조항: 확인 필요)</div>
+  <p class="note">3,000만 원은 설명용 가상 수치 · 안산교육지원청 감사사례집: '동일 공사를 시기나 공사량으로 나눠 수의계약할 수 없음'</p>
+</section>
+
+<!-- 8. 사례 1 -->
+<section class="slide" aria-label="8. 사례 1 경북">
+  <h2>사례 1 · 경북 (2024)</h2>
+  <div class="steps">
+    <div class="step"><div class="tag">지적</div><div class="txt">
+      <ul class="plain">
+        <li>2023년 주차장 지붕 판넬공사 등 공사 3건 발주</li>
+        <li>경비·일반관리비·이윤 빼고 예정가격 산정</li>
+        <li>추정가격 2,000만 원 이하 → 1인 견적 수의계약</li>
+      </ul></div></div>
+    <div class="step"><div class="tag">처분</div><div class="txt">
+      <ul class="plain">
+        <li>경북교육청정보센터 '기관주의' (뉴시스 2024.6.22.)</li>
+        <li>동반 지적: 1,500만 원 이상 공사를 무면허 업체와 계약</li>
+        <li>예정가격엔 이윤까지 포함 → 퀴즈 3번 정답 X</li>
+      </ul></div></div>
+  </div>
+  <details class="reveal" style="margin-top:16px">
+    <summary>질문: 왜 이윤을 뺐을까요?</summary>
+    <div class="in">대부분 빨리 처리하려는 마음에서 시작됩니다. 예정가격 = 재료비 + 노무비 + 경비 + 일반관리비 + 이윤.</div>
+  </details>
+</section>
+
+<!-- 9. 사례 2 -->
+<section class="slide" aria-label="9. 사례 2 제주 A초">
+  <h2>사례 2 · 제주 A초</h2>
+  <div class="steps">
+    <div class="step"><div class="tag">발주 1</div><div class="txt">유치원 실내 바닥재 설치 공사 수의계약 (2023)</div></div>
+    <div class="step"><div class="tag">5일 후</div><div class="txt">바닥 전기온돌난방 설치 공사 수의계약</div></div>
+    <div class="step"><div class="tag">감사</div><div class="txt">같은 공간·같은 공종 → 통합 발주 가능 지적</div></div>
+  </div>
+  <div class="stripe">퀴즈 1번 정답 X · 처분 수준: 확인 필요</div>
+  <p class="note">출처: 제주일보 2025.8.25.</p>
+</section>
+
+<!-- 10. 사례 3 -->
+<section class="slide" aria-label="10. 사례 3 제주 C중">
+  <h2>사례 3 · 제주 C중</h2>
+  <table class="compare">
+    <thead><tr><th scope="col"><span class="sr">구분</span></th><th scope="col">상황</th><th scope="col">한 일</th><th scope="col">문제</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">공사</th><td data-label="상황">환경개선 공사 합계 약 6,000만 원 예상</td><td data-label="한 일">3건으로 나눠 발주</td><td data-label="문제">한도 회피 목적의 분할</td></tr>
+      <tr><th scope="row">물품</th><td data-label="상황">노트북 총 7,128만 원어치 구매</td><td data-label="한 일">나라장터 없이 특정 업체와 3회 수의계약</td><td data-label="문제">조달 절차 미준수 · 처분: 확인 필요</td></tr>
+    </tbody>
+  </table>
+  <p class="note">출처: 제주일보 2025.8.25.</p>
+</section>
+
+<!-- 11. [참여] 판별 실습 -->
+<section class="slide" aria-label="11. 참여 판별 실습">
+  <div class="center"><span class="badge">참여</span></div>
+  <h2>[참여] 판별 실습</h2>
+  <div class="box" style="margin-bottom:14px"><div class="head">1. 진행 방법</div><div class="body">
+    <ul class="plain"><li>4명 모둠, 카드별 묶기·나누기 결정</li><li>이유 한 줄 → 5분 뒤 발표</li></ul></div></div>
+
+  <div class="q" data-answer="묶기">
+    <div class="qt"><span class="num">A</span><span>같은 교실 바닥재·난방 교체 · 한 달 간격으로 발주</span></div>
+    <div class="choices"><button class="choice" type="button" data-v="묶기">하나로 묶기</button><button class="choice" type="button" data-v="나누기">나눠도 됨</button></div>
+    <div class="feedback" role="status" data-ok="사례 2와 같은 구조입니다. 같은 공간·공종 → 먼저 묶을 수 있는지 검토합니다." data-no="사례 2와 같은 구조입니다. 같은 공간·공종 → 먼저 묶을 수 있는지 검토합니다."></div>
+  </div>
+  <div class="q" data-answer="나누기">
+    <div class="qt"><span class="num">B</span><span>3월 본예산: 과학실 실험대 · 10월 추경: 체육관 조명 교체</span></div>
+    <div class="choices"><button class="choice" type="button" data-v="묶기">하나로 묶기</button><button class="choice" type="button" data-v="나누기">나눠도 됨</button></div>
+    <div class="feedback" role="status" data-ok="목적·장소·예산 확보 시기가 다릅니다 → 나눈 이유를 기록합니다." data-no="목적·장소·예산 확보 시기가 다릅니다 → 나눈 이유를 기록합니다."></div>
+  </div>
+  <div class="q" data-answer="묶기">
+    <div class="qt"><span class="num">C</span><span>교실 4곳 커튼 교체 · 교실별로 4건 발주</span></div>
+    <div class="choices"><button class="choice" type="button" data-v="묶기">하나로 묶기</button><button class="choice" type="button" data-v="나누기">나눠도 됨</button></div>
+    <div class="feedback" role="status" data-ok="같은 목적·시기·품목 → 하나로 묶는 것을 먼저 검토합니다." data-no="같은 목적·시기·품목 → 하나로 묶는 것을 먼저 검토합니다."></div>
+  </div>
+  <p class="note">카드는 강의용 가상 상황입니다. 나눠도 되는 예외의 법적 기준: 확인 필요</p>
+</section>
+
+<!-- 12. 체크리스트 -->
+<section class="slide" aria-label="12. 분할 판단 체크리스트">
+  <div class="center"><span class="badge">참여</span></div>
+  <h2>분할 판단 체크리스트</h2>
+  <p class="center"><strong>발주 전 4가지 확인</strong> · 지금 맡은 발주 한 건을 떠올리며 체크해 보세요.</p>
+  <div class="checklist" id="checklist">
+    <label><input type="checkbox"> 같은 목적의 일인가?</label>
+    <label><input type="checkbox"> 같은 장소(건물·교실)인가?</label>
+    <label><input type="checkbox"> 비슷한 시기에 발주하는가?</label>
+    <label><input type="checkbox"> 같은 공종·품목인가?</label>
+  </div>
+  <div class="stripe" style="margin:0 0 12px">2개 이상 해당 → 통합 먼저 검토</div>
+  <div class="result" id="checkResult" aria-live="polite">체크한 항목: 0개</div>
+  <p class="note">사례에서 뽑은 강의용 기준이며 법령 문구가 아닙니다.</p>
+</section>
+
+<!-- 13. 처분 -->
+<section class="slide" aria-label="13. 처분은 어떻게 오나">
+  <h2>처분은 어떻게 오나</h2>
+  <div class="pills">
+    <div class="pill"><span class="num">1</span>경북: 기관주의</div>
+    <div class="pill"><span class="num">2</span>다른 항목: 회수 통보</div>
+    <div class="pill"><span class="num">3</span>제주: 처분 확인 필요</div>
+    <div class="pill"><span class="num">4</span>고의였는가</div>
+    <div class="pill"><span class="num">5</span>금액은 얼마인가</div>
+    <div class="pill"><span class="num">6</span>반복됐는가</div>
+  </div>
+  <div class="stripe">처분 무게 = 고의·금액·반복 (주의·경고·징계 구분: 확인 필요)</div>
+</section>
+
+<!-- 14. 핵심 세 줄 -->
+<section class="slide" aria-label="14. 핵심 세 줄">
+  <h2>핵심 세 줄</h2>
+  <details class="reveal"><summary>1. 지방계약은 ○○이 원칙</summary><div class="in">지방계약은 경쟁이 원칙</div></details>
+  <details class="reveal"><summary>2. 수의계약은 ○○·○○ 조건을 갖춘 예외</summary><div class="in">수의계약은 금액·사유 조건을 갖춘 예외</div></details>
+  <details class="reveal"><summary>3. 나누거나 금액을 낮추고 싶을 때 = ?</summary><div class="in">나누거나 금액을 낮추고 싶을 때 = 감사가 보는 지점</div></details>
+  <p class="note">퀴즈 세 문제 정답: X, O, X</p>
+</section>
+
+<!-- 15. 질문 받습니다 + 한 줄 다짐 -->
+<section class="slide" aria-label="15. 질문 받습니다">
+  <p class="kicker" style="margin-top:0">체크리스트 붙여 두고 발주 전 확인</p>
+  <h2>질문 받습니다</h2>
+  <div class="box">
+    <div class="head">한 줄 다짐 적기</div>
+    <div class="body">
+      <label for="pledge" class="sr">한 줄 다짐</label>
+      <textarea id="pledge" maxlength="80" placeholder="예) 발주 기안 전에 체크리스트를 먼저 본다."></textarea>
+      <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap">
+        <button class="btn" type="button" id="pledgeBtn">다짐 완성</button>
+        <button class="btn ghost" type="button" id="pledgeClear">지우기</button>
+      </div>
+      <div class="pledge-out" id="pledgeOut" aria-live="polite"></div>
+      <p class="note">적은 내용은 이 화면에만 보이고 어디에도 저장·전송되지 않습니다. 창을 닫으면 사라집니다.</p>
+    </div>
+  </div>
+  <p class="note">애매하면 혼자 판단하지 말고 행정실장이나 계약 담당에게 먼저 문의하세요.</p>
+</section>
+
+<!-- 16. 확인 문제 -->
+<section class="slide" aria-label="16. 확인 문제">
+  <div class="center"><span class="badge">마무리</span></div>
+  <h2>확인 문제</h2>
+
+  <div class="q final" data-answer="a">
+    <div class="qt"><span class="num">1</span><span>1인 견적 수의계약의 기준으로 강의에서 다룬 것은?</span></div>
+    <div class="choices vertical">
+      <button class="choice" type="button" data-v="a">추정가격 2,000만 원 이하</button>
+      <button class="choice" type="button" data-v="b">부가세 포함 2,000만 원 이하</button>
+      <button class="choice" type="button" data-v="c">추정가격 1억 원 이하</button>
+    </div>
+    <div class="feedback" role="status" data-ok="정답입니다. 추정가격 2,000만 원 이하이며, 부가세를 포함하면 2,200만 원입니다." data-no="정답은 '추정가격 2,000만 원 이하'입니다. 부가세를 포함하면 2,200만 원이고, 한도는 추정가격으로 판단합니다."></div>
+  </div>
+
+  <div class="q final" data-answer="b">
+    <div class="qt"><span class="num">2</span><span>사례 2(제주 A초)에서 감사가 지적한 이유는?</span></div>
+    <div class="choices vertical">
+      <button class="choice" type="button" data-v="a">나라장터를 거치지 않아서</button>
+      <button class="choice" type="button" data-v="b">같은 공간·같은 공종이라 통합 발주가 가능해서</button>
+      <button class="choice" type="button" data-v="c">예정가격에서 이윤을 빼서</button>
+    </div>
+    <div class="feedback" role="status" data-ok="정답입니다. 바닥재 공사와 바닥난방 공사를 5일 간격으로 나눠 각각 수의계약했고, 같은 공간·같은 공종이라 통합 발주가 가능하다고 지적됐습니다." data-no="정답은 '같은 공간·같은 공종이라 통합 발주가 가능해서'입니다. 나라장터 미이용은 사례 3, 이윤 제외는 사례 1의 내용입니다."></div>
+  </div>
+
+  <div class="q final" data-answer="c">
+    <div class="qt"><span class="num">3</span><span>사례 1(경북교육청정보센터)이 받은 처분은?</span></div>
+    <div class="choices vertical">
+      <button class="choice" type="button" data-v="a">처분 없음</button>
+      <button class="choice" type="button" data-v="b">확인 필요</button>
+      <button class="choice" type="button" data-v="c">기관주의</button>
+    </div>
+    <div class="feedback" role="status" data-ok="정답입니다. 경비·일반관리비·이윤을 빼고 예정가격을 산정해 1인 견적 수의계약을 했고, 기관주의 처분을 받았습니다." data-no="정답은 '기관주의'입니다. '확인 필요'는 보도에 처분이 나오지 않은 제주 사례입니다."></div>
+  </div>
+
+  <div class="result" id="score" aria-live="polite">3문제를 모두 풀면 점수가 나옵니다.</div>
+  <div class="center" style="margin-top:14px"><button class="btn ghost" type="button" id="retry">다시 풀기</button></div>
+</section>
+
+</div>
+</main>
+
+<nav class="bottom" aria-label="화면 이동">
+  <button class="btn ghost" type="button" id="prev">◀ 이전</button>
+  <button class="btn" type="button" id="next">다음 ▶</button>
+</nav>
+
+<script>
+(function () {
+  // 이 페이지는 입력 내용을 저장하거나 전송하지 않습니다. (localStorage, 쿠키, 네트워크 요청 없음)
+  var slides = Array.prototype.slice.call(document.querySelectorAll("section.slide"));
+  var idx = 0;
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  var pageNo = document.getElementById("pageNo");
+  var bar = document.getElementById("bar");
+
+  function show(i) {
+    idx = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle("active", k === idx); });
+    pageNo.textContent = (idx + 1) + " / " + slides.length;
+    bar.style.width = ((idx + 1) / slides.length * 100) + "%";
+    prev.disabled = idx === 0;
+    next.disabled = idx === slides.length - 1;
+    window.scrollTo(0, 0);
+  }
+  prev.addEventListener("click", function () { show(idx - 1); });
+  next.addEventListener("click", function () { show(idx + 1); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target.tagName;
+    if (t === "TEXTAREA" || t === "INPUT") return;
+    if (e.key === "ArrowRight") show(idx + 1);
+    if (e.key === "ArrowLeft") show(idx - 1);
+  });
+
+  // 보기를 고르면 바로 해설
+  document.querySelectorAll(".q").forEach(function (q) {
+    var answer = q.getAttribute("data-answer");
+    var fb = q.querySelector(".feedback");
+    var buttons = q.querySelectorAll(".choice");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var right = b.getAttribute("data-v") === answer;
+        buttons.forEach(function (x) {
+          x.classList.remove("correct", "wrong");
+          x.setAttribute("aria-pressed", "false");
+          if (x.getAttribute("data-v") === answer) x.classList.add("correct");
+        });
+        b.setAttribute("aria-pressed", "true");
+        if (!right) b.classList.add("wrong");
+        fb.className = "feedback show " + (right ? "ok" : "no");
+        fb.textContent = (right ? "⭕ " : "❌ ") + fb.getAttribute(right ? "data-ok" : "data-no");
+        q.setAttribute("data-picked", right ? "1" : "0");
+        updateScore();
+      });
+    });
+  });
+
+  // 마지막 확인 문제 점수
+  var finals = document.querySelectorAll(".q.final");
+  var score = document.getElementById("score");
+  function updateScore() {
+    var done = 0, right = 0;
+    finals.forEach(function (q) {
+      var p = q.getAttribute("data-picked");
+      if (p !== null) { done++; if (p === "1") right++; }
+    });
+    if (done < finals.length) {
+      score.textContent = "푼 문제 " + done + " / " + finals.length;
+    } else {
+      score.textContent = "결과: " + finals.length + "문제 중 " + right + "문제 정답" +
+        (right === finals.length ? " · 모두 맞혔습니다!" : " · 해설을 다시 읽어 보세요.");
+    }
+  }
+  document.getElementById("retry").addEventListener("click", function () {
+    finals.forEach(function (q) {
+      q.removeAttribute("data-picked");
+      q.querySelectorAll(".choice").forEach(function (x) { x.classList.remove("correct", "wrong"); x.setAttribute("aria-pressed", "false"); });
+      var fb = q.querySelector(".feedback"); fb.className = "feedback"; fb.textContent = "";
+    });
+    score.textContent = "3문제를 모두 풀면 점수가 나옵니다.";
+  });
+
+  // 체크리스트
+  var boxes = document.querySelectorAll("#checklist input");
+  var checkResult = document.getElementById("checkResult");
+  boxes.forEach(function (c) {
+    c.addEventListener("change", function () {
+      c.parentElement.classList.toggle("on", c.checked);
+      var n = 0; boxes.forEach(function (x) { if (x.checked) n++; });
+      checkResult.textContent = "체크한 항목: " + n + "개" +
+        (n >= 2 ? " · 하나로 묶을 수 있는지 먼저 검토하세요." : "");
+    });
+  });
+
+  // 한 줄 다짐 (화면에만 표시, 저장·전송 없음)
+  var pledge = document.getElementById("pledge");
+  var out = document.getElementById("pledgeOut");
+  document.getElementById("pledgeBtn").addEventListener("click", function () {
+    var v = pledge.value.trim();
+    out.textContent = v ? "나의 다짐: " + v : "한 줄 다짐을 먼저 적어 주세요.";
+    out.classList.add("show");
+  });
+  document.getElementById("pledgeClear").addEventListener("click", function () {
+    pledge.value = ""; out.textContent = ""; out.classList.remove("show");
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>
